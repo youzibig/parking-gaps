@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{accent}{RGB}{0,93,98}
+\definecolor{ink}{RGB}{24,47,64}
+\pdfinfo{
+  /Title (How boundaries change the ordering of gaps)
+  /Author (OpenAI Codex)
+  /Subject (AI-generated research note; initiated and published by youzibig)
+}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}
+ user{/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{accent}#2}\pdfendlink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{accent}\sffamily STATISTICAL MECHANICS\quad / \quad RANDOM SEQUENTIAL ADSORPTION}
+\fancyhead[R]{\footnotesize\color{accent}\sffamily RESEARCH DRAFT}
+\fancyfoot[L]{\footnotesize\color{ink}\sffamily Boundary effects in one-dimensional parking}
+\fancyfoot[R]{\footnotesize\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.07}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[1]{\section*{\color{accent}#1}}
+\newcommand{\subh}[1]{\smallskip\textbf{\color{ink}#1}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Lint}{L_{\rm int}}
+\newcommand{\Nint}{N_{\rm int}}
+\newcommand{\ord}{\mathcal O}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink}How boundaries change the ordering of gaps\par}
+{\large\color{accent}Internal gaps, open rows and circles in random sequential adsorption\par}
+\smallskip
+{\small\setlength{\parskip}{2pt}
+{\sffamily\textbf{\color{accent}Research and Writing:}\enspace OpenAI Codex\hfill
+\textbf{\color{accent}Initiation and Publication:}\enspace\texttt{youzibig}\par}
+{\itshape AI-generated research note. Initiated and published by \texttt{youzibig}, who does not claim primary intellectual authorship.\par}}
+\smallskip
+
+\textbf{Abstract.} For equal rods parked sequentially until saturation, consider
+the expected vacant length contributed by each gap size. Discarding the two
+end gaps of a finite interval substantially delays the onset of strict increase
+in this observable. For unit rods we locate the permanent cutoff between
+$26.46629410104509$ and $26.46629410104510$ rod lengths. On the lattice we
+prove a finite search bound for every rod length $k$ and an additive $O(1)$
+error for the scaling of the cutoff. The proof uses the different growth
+rates of the total and single-end gap counts under a first-placement recursion.
+
+\sect{1\quad Which gaps count?}
+On a row of $n$ sites, park a rod of $k\ge2$ consecutive sites uniformly among
+all feasible placements and repeat until no rod fits. For a continuous interval
+of length $L$, use unit rods and uniform feasible left endpoints. In either
+model a gap is maximal. The all-gap convention includes the two gaps against
+the ends, even if empty. The internal convention counts only gaps bounded
+by rods on both sides. End gaps and internal gaps can have different laws
+\cite[Lemma 5.11]{Kumar}. On a circle there are no ends.
+
+For the model of \cite{KR,P} and discrete lengths $0\le j<k$, multiply the expected number of $j$-gaps by
+$j$. For continuous lengths $0<x<1$, multiply the expected count density by
+$x$. The question is when these products increase strictly in length. The
+permanent cutoff is the least size from which the property holds for every
+larger size, including the cutoff. The comparison concerns expectations.
+
+\subh{Theorem.}
+Write $N(k)$ for the open-row cutoff with all gaps counted, from \cite{main}.
+For internal gaps only, the cutoffs satisfy
+\[
+ \boxed{\begin{gathered}
+ \Nint(k)\le32k,\qquad \Nint(k)=k\Lint+O(1),\\
+ 26.46629410104509<\Lint<26.46629410104510 .
+ \end{gathered}}
+\]
+Here $\Lint$ is the unique zero on $[26,\infty)$ of the internal weighted
+density's left slope at $x=1$. The calculation in Section 7 uses integer
+interval arithmetic for the quoted decimals.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Geometry and observable & $k=10$ & $k=100$ & Continuous cutoff\\
+\midrule
+Open, all gaps & 33 & 361 & $2+\sqrt e$\\
+Circular & 43 & 461 & $3+\sqrt e$\\
+Open, internal only & 106 & 2333 & $\Lint$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Circle.}
+Cut just after the first parked rod and remove that rod. The remaining
+interval follows the open rule, and its two end gaps are exactly the gaps
+against the removed rod. If no further rod fits there is a single gap.
+Thus the full count law is the all-gap law at $n-k$ or $L-1$. The permanent
+cutoffs are $k+N(k)$ and $3+\sqrt e$ by \cite{main}.
+
+\newpage
+\sect{2\quad Two recursions and a common error bound}
+Use $c=2$ for all gaps and $c=1$ for the left end alone. The expected internal
+count is the former minus twice the latter when at least one rod has parked.
+Write $G_{c,n}(j)$ for the discrete expected counts. Define
+\[
+ d_{c,n}(j)=(j+1)G_{c,n}(j+1)-jG_{c,n}(j),\qquad 0\le j\le k-2 .
+\]
+When $n<k$ both counts equal $\ind_{n=j}$ at label $j$. The first rod leaves
+two uniform subrow lengths, only one of which retains the left endpoint.
+Thus, with the label suppressed,
+\[
+ d_{c,n}=\frac{c}{n-k+1}\sum_{i=0}^{n-k}d_{c,i}\quad(n\ge k),\qquad
+ U_n=\frac{k^2d_{2,n}}{n+k},\qquad V_n=k d_{1,n}.                   \tag{1}
+\]
+For either $W=U,V$, subtract consecutive recursions to get
+\[
+ W_n=(1-b_n)W_{n-1}+b_n W_{n-k},\qquad
+ b_n=\begin{cases}2n/[(n-k+1)(n+k)]&U,\\1/(n-k+1)&V,\end{cases}
+ \qquad n>k .                                                     \tag{2}
+\]
+
+\subh{Continuum.}
+For $L>1$ let $g_{c,L}(x)$ denote the analogous count densities and put
+$D_{c,L}=\partial_x(xg_{c,L})$, $U(L)=D_{2,L}/(L+1)$ and $V(L)=D_{1,L}$.
+Since a subinterval of length $u<1$ contributes a mass at $u$,
+\[
+ (L-1)g_{c,L}(x)=c\left[\ind_{x<L-1}+\int_1^{L-1}g_{c,u}(x)\dd u\right],       \tag{3}
+\]
+where an empty integral means zero. Differentiating in $L$ after the initial
+blocks yields, for $L>4$,
+\[
+ W'(L)=b(L)[W(L-1)-W(L)],\qquad
+ b(L)=\begin{cases}2L/(L^2-1)&U,\\1/(L-1)&V.\end{cases}                       \tag{4}
+\]
+This also holds for the normalized densities before taking the weighted
+derivative. Section 3 gives the starting formulas and regularity.
+
+\subh{Contraction.}
+Block $m$ consists of $mk\le n<(m+1)k$ or $m\le L\le m+1$. Each value in
+the next block is a convex combination of the previous block's values, with
+weight at least $p_m$ at its final value. For (2) multiply $1-b_n$ over the
+next block. For (4) use the integrating factor $p_m=\exp(-\int_{m+1}^{m+2}b)$.
+For $U$ these weights are respectively
+\[
+ \frac{m((m+2)k-1)}{(m+1)((m+3)k-1)},\qquad
+ \frac{m(m+2)}{(m+1)(m+3)}.
+\]
+For $V$ both equal $m/(m+1)$. Hence the range contracts by
+$1-p_m\le2/(m+2)$. The nested ranges imply convergence. Throughout block
+$m\ge3$, the distance to the limit is at most the block-3 oscillation times
+\[
+ \rho_m=\prod_{i=3}^{m-1}\frac2{i+2}=\frac{24\,2^{m-3}}{(m+1)!}.
+\]
+The same argument applies to any fixed linear combination in the gap label.
+
+\newpage
+\sect{3\quad The continuous boundary correction}
+For $0\le r\le1$ set
+$K_c(r,x)=1+c(\log(r/x)-1)\ind_{r>x}$, taking the second term as zero
+when $r\le x$. Integrating (3) first, then differentiating in $x$ gives
+\[
+ D_{c,2+r}=\frac{c K_c(r,x)}{1+r},\qquad
+ D_{c,3+r}=\frac{c}{2+r}\left[K_c(1,x)+c\int_0^r\frac{K_c(s,x)}{1+s}\dd s\right].
+                                                                    \tag{5}
+\]
+The first identity holds away from $r=x$. On the next block $D$ is continuous
+in $x$ and locally absolutely continuous, with endpoint values taken from
+$x<1$. These properties persist by the integral recursion. At $x=1$ both
+normalized quantities in (5) have magnitude at most 1 on block 3. Their
+$x\partial_x$ derivatives have magnitude at most 2 almost everywhere.
+Indeed the derivative of the integral under $x\partial_x$ is
+$c[x/(1+x)-\log((1+r)/(1+x))]\ind_{r>x}$, of magnitude at most $c\log2$.
+The same bounds pass to differences in $\log x$ divided by their separation.
+Thus the endpoint and the logarithmic derivative each have error at most
+$6\rho_m$ from their limits by Section 2. Using difference quotients here
+avoids interchanging differentiation and passage to the limit.
+
+\subh{Limit identification.}
+Write
+\[
+ E_1(t)=\int_t^\infty e^{-v}\frac{\dd v}{v},\qquad
+ p(t)=\exp\left[-\int_0^t(1-e^{-v})\frac{\dd v}{v}\right],\qquad
+ D=\lim_{t\to\infty}tp(t).
+\]
+Logarithmic differentiation gives $tp(t)=D e^{-E_1(t)}$, with $D>0$.
+For $H(s)=\int_0^\infty e^{-su}g_{c,1+u}(x)\dd u$, (3) gives
+$-sH'=c(e^{-sx}+e^{-s}H)$ and hence
+\[
+ H(s)=c e^{cE_1(s)}\int_s^\infty e^{-xt-cE_1(t)}\frac{\dd t}{t}.
+\]
+By the block argument the densities divided by $L+1$ for $c=2$ or unchanged
+for $c=1$ converge locally uniformly in $x$. The same holds for their
+weighted derivatives. Taking $s\downarrow0$ in $s^cH(s)$ therefore identifies
+the normalized limiting density as $c\int_0^\infty t^{c-1}p(t)^c e^{-xt}\dd t$.
+Here the normalized linear-growth case uses $\int_0^\infty u e^{-su}\dd u=s^{-2}$.
+Taking the weighted derivative and integrating by parts gives
+\[
+ a(x)=\lim U(L)=2\int_0^\infty t p(t)^2e^{-xt}(1-2e^{-t})\dd t,\qquad
+ b(x)=\lim V(L)=\int_0^\infty p(t)e^{-xt}(1-e^{-t})\dd t.                 \tag{6}
+\]
+The internal slope is $I_L(x)=(L+1)U(L)-2V(L)$. The factor $L+1$
+makes the total term grow while the end correction stays of constant order.
+
+\newpage
+\sect{4\quad Why the longest gaps decide the threshold}
+Let $Y_c$ have survival function $S_c(y)=\exp[-c E_1(-\log y)]$ on $(0,1)$.
+Set $A=\E Y_2$, $B=\E Y_2^2$ and $C=\E Y_1$. The certificates of
+Section 7 give
+\[
+ \begin{gathered}
+ D>.56,\quad .475<A<.476,\quad .284<B<.285,\quad .624<C<.625,\\
+ a(1)=D^2(1-2A)>.015,\qquad b(1)=D(1-C).
+ \end{gathered}
+\]
+The identities follow from (6) by $y=e^{-t}$ and
+$-S_c'(y)=c S_c(y)/(-\log y)$. The same substitution gives
+$-a'(1)=2D^2(A-B)$ and $-b'(1)\le D$.
+
+\subh{Slope comparison.}
+The ratio $(-a'(x))/(-b'(x))$ is a mean of
+\[
+ R(t)=2tp(t)\frac{1-2e^{-t}}{1-e^{-t}}
+\]
+under a positive density proportional to $t p(t)e^{-xt}(1-e^{-t})$.
+This kernel is increasing. Indeed $(tp)'=pe^{-t}$ and the sign of $R'$
+is the sign of $(1-2e^{-t})(1-e^{-t})+t>0$.
+Decreasing $x$ tilts the density by an increasing exponential, so this mean
+is minimized at $x=1$ by the covariance inequality. It is at least
+$2D(A-B)>.20$ there. Moreover, $E_1(t)\le-\log(1-e^{-t})$ by comparing
+integrands. Thus
+\[
+ x[-b'(x)]\ge D\int_0^\infty xe^{-xt}(1-e^{-t})^2\dd t
+ =\frac{2D}{(x+1)(x+2)}\ge D/3 .
+\]
+For $m\le L\le m+1$, $m\ge26$, the bound of Section 3 gives
+\[
+ x\partial_x I_L(x)\le-[.20(L+1)-2]D/3+6(L+3)\rho_m<0.
+\]
+This holds almost everywhere and implies strict decrease of the slope.
+Consequently $x$ times the internal density is strictly increasing exactly
+when $I_L(1)\ge0$. A negative endpoint slope persists on an interval.
+
+\subh{The last sign change.}
+At the endpoint, $\rho_{25}<3\cdot10^{-19}$ and $\rho_{26}<2\cdot10^{-20}$.
+For $L\ge26$, (4) and the block errors give
+$|\partial_L I_L(1)-a(1)|<10^{-15}$. Indeed
+$(L+1)b(L)\le 2L/(L-1)$ for $U$ and the delayed block errors are at most
+$6\rho_{25}$ each. The endpoint slope therefore increases strictly.
+For $26\le L\le27$ it differs from
+\[
+ (L+1)D^2(1-2A)-2D(1-C)
+\]
+by at most $6(L+3)\rho_{26}<4\cdot10^{-18}$. The interval calculations
+in Section 7 certify opposite signs at the two stated decimal endpoints,
+with margins exceeding this error. This proves the continuous claim.
+The zero of the displayed linear approximation need not be exactly $\Lint$.
+
+\newpage
+\sect{5\quad A finite search bound on the lattice}
+Use $H_j=\sum_{i=1}^j1/i$, $H_0=0$. The discrete counterparts of (5), from
+(1), for $0\le r<k$ are
+\[
+ K_c(r,j)=1+c(H_{r+1}-H_j-1)\ind_{r\ge j},\qquad
+ d_{c,3k+r}=\frac{c}{2k+r+1}
+ \left[K_c(k-1,j)+c\sum_{i=0}^r\frac{K_c(i,j)}{k+i+1}\right].              \tag{7}
+\]
+Indeed $K_c(r,j)=\sum_{i=0}^{k+r}d_{c,i}$. For $j=k-2$, $|K_c|\le2$.
+For the differences $K_c(i,j)-K_c(i,j+1)$ the magnitude is zero for $i<j$,
+at most $c$ at $i=j$, and $c/(j+1)$ for $i>j$. Therefore on block 3
+both $U_n,V_n$ have magnitude at most 6 at $j=k-2$, and their adjacent
+differences multiplied by $j+1$ have magnitude at most 10. By Section 2
+the respective errors from their limits are bounded by $20\rho_m$ on
+block $m\ge3$.
+
+\subh{Limiting moments.}
+Set $q(s)=\exp[\sum_{i=1}^{k-1}(s^i-1)/i]$ and $P=(1-s)q(s)$.
+The normalized limits $u_j=\lim U_n$, $v_j=\lim V_n$ are
+\[
+ u_j=2k^2\int_0^1 s^j(1-s)q^2(1-2s^k)\dd s,\qquad
+ v_j=k\int_0^1 s^j q(1-s^k)\dd s.                                      \tag{8}
+\]
+To see this, set $F=\sum_{r\ge0}G_{c,k+r}(j)s^{r+1}$. The first-placement
+recursion gives $F'=c(s^j+s^{k-1}F)/(1-s)$, so
+$(P^c F)'=cs^j(1-s)^{c-1}q^c$. Multiply $F$ by $(1-s)^c$ and take the
+weighted label difference. Its limit as $s\uparrow1$ is $u_j/k^2$ or
+$v_j/k$, by (2) and the geometric series. Integrating by parts with
+$(P^c)'=-cs^{k-1}(1-s)^{c-1}q^c$ gives (8).
+
+Define the integrals (8) for every $j\ge0$, extending to $j\ge k-1$ for comparison only so that the difference ratio at $k-1$ uses $u_k,v_k$. The ratio of their
+kernels is $2kP(1-2s^k)/(1-s^k)$, strictly decreasing in $s$ since
+$k(1-s)\ge1-s^k$ and $P'=-s^{k-1}q$. Hence $u_j/v_j$ and
+$(u_j-u_{j+1})/(v_j-v_{j+1})$ are each bounded below by their respective
+ratios at $j=k-1$, by tilting with $s$. The latter ratio inserts
+$1-s$ into both integrals. Also $P(s)\ge q(0)(1-s^k)$, by grouping
+$\sum_{i\ge k}s^i/i$ into blocks of $k$ consecutive powers.
+It follows that
+\[
+ (j+1)(v_j-v_{j+1})\ge kq(0)/3\ge D/3 \qquad(0\le j\le k-1).
+\]
+Here $(j+1)\int_0^1 s^j(1-s^k)^2\dd s\ge1/3$, and $kq(0)\ge D$ as
+shown below.
+
+\newpage
+\sect{6\quad Uniform bounds and verification}
+Let $Y_{c,k}$ have survival function
+$S_{c,k}(y)=[P(y^{1/k})/q(0)]^c$.
+Its hazard $-S_{c,k}'/S_{c,k}$ is $c/[k(1-y^{1/k})]$.
+The difference from the limiting hazard $c/(-\log y)$ lies in
+$[c/(2k),c/k]$ by $1/2\le1/(1-e^{-z})-1/z\le1$ for $z>0$.
+These inequalities follow from $\tanh(z/2)\le z/2$ and $e^z\ge1+z$.
+Thus $S_c(y)e^{-cy/k}\le S_{c,k}(y)\le S_c(y)e^{-cy/(2k)}$.
+Sending $y\uparrow1$ in $S_{1,k}\le S_1$ after dividing by $1-y$ gives
+$1/[kq(0)]\le1/D$. Write $d=kq(0)$.
+By (8) the ratio at $j=k-1$ is
+\[
+ d\frac{1-2\E Y_{2,k}}{1-\E Y_{1,k}}
+ \ \ge\ .56\,\frac{.048+.78 B/k}{1-.624(1-1/k)}>.070 .
+\]
+Indeed $1-e^{-y/k}\ge .78 y/k$ for $k\ge2$, and
+$\int_0^1 y S_2(y)\dd y=B/2$. Also $v_{k-1}\ge d(1-C)>.20$
+using $C<.625$.
+
+For the difference ratio at $j=k-1$ the extra multiplier is
+$1-y^{1/k}$. Its denominator is at most $q(0)$ by $P\le q(0)$.
+The numerator is at least
+$d^2(1-3A+2B)/k$. Indeed $(1-y^{1/k})/(1-y)$ decreases to $1/k$,
+and the density ratio of $Y_{2,k}$ to $Y_2$ is decreasing. The latter
+follows since both the hazard ratio $z/(1-e^{-z})$,
+$z=-\log(y)/k$, and the survival ratio decrease in $y$.
+Therefore tilting by $1-y$ gives a smaller mean for $Y_{2,k}$, and
+$\E(1-Y_{2,k})\ge\E(1-Y_2)$. Their product comparison gives
+$\E[(1-Y_{2,k})(1-2Y_{2,k})]\ge1-3A+2B>0$.
+The remaining decreasing factor improves the bound by covariance.
+The difference ratio thus exceeds $.56(1-3A+2B)>.078$.
+
+Consequently $(n/k+1)U_n-2V_n$, equal to $k$ times the internal difference,
+is strictly decreasing in $j$ for $n\ge26k$ and positive for $n\ge32k$.
+Indeed the two limiting margins are at least
+$[.078(n/k+1)-2]D/3$ for the scaled difference and
+$[.070(n/k+1)-2]\cdot.20$ for the endpoint, respectively. Both exceed
+$20(n/k+3)\rho_{\lfloor n/k\rfloor}$ in their stated ranges.
+
+\subh{Scaling.}
+Write $h=1/k$, $t=n/k$, and let $W=U$ for $c=2$ and $W=V$ for $c=1$, taking $x\uparrow1$ before varying $t$.
+On block 3 ($n=3k+r$, $0\le r<k$), the first term in the brackets of (7) differs from $1-c$ by $c(1/(k-1)+1/k)\le6h$; in the sum, $K_c(i,k-2)$ differs from $1$ only at the last two indices, each by at most $2$, and right-endpoint quadrature approximates $\log(1+r/k)$ within $2h$. The bracket error is at most $18h$, and changing the discrete prefactor adds at most $h/2$, giving $|W_n-W(t)|\le19h$ on block 3.
+
+On $[3,32]$, $|W|\le1$ and $W$ is $2$-Lipschitz (from the explicit formula on $[3,4]$, convex propagation of the range, and (4) on $(4,32]$). Let $\beta_U(t)=2t/(t^2-1)$, $\beta_V(t)=1/(t-1)$, $b_n=h\beta(t)/(1+h/(t-1))$, and define the local residual $\tau_n=W(t)-(1-b_n)W(t-h)-b_nW(t-1)$.
+Because $(U(3^-),U(3))=(1/4,-1/4)$ and $(V(3^-),V(3))=(1/2,0)$ both jump by $-1/2$, while $W'_-(4)=\beta(4)[W(3^-)-W(4)]$, the single step $n=4k$ has a first-order residual
+\[
+ \tau_{4k}=h\beta(4)[W(3^-)-W(3)]+O(h^2),\qquad
+ \tau_{4k}^U=\frac{4}{15k}+O(k^{-2}),\qquad \tau_{4k}^V=\frac{1}{6k}+O(k^{-2}),
+\]
+with $|\tau_{4k}|\le 2h+16h/15<4h$.
+For every subsequent step $4k+1\le n\le32k$, the delay interval $[t-1-h,t-1]$ lies entirely in $[3,31]$. Integrating (4) on $[t-h,t]$ and using $\beta\le8/15$, $|\beta'|\le34/225$, $|b_n-h\beta(t)|\le8h^2/45$, and the $2$-Lipschitz bound gives
+\[
+ |\tau_n|=\left|\int_{t-h}^t\beta(s)[W(s-1)-W(s)]\dd s-b_n[W(t-1)-W(t-h)]\right|
+ \le\left(\frac{34}{225}+\frac{16}{15}+\frac{16}{45}\right)h^2<2h^2,
+\]
+without differentiating across any breakpoint. Because the discrete recurrence is a convex combination, the running maximum error increases by at most $|\tau_n|$ per step and stays below $(19+4+28\cdot2)h=79h$ through $32k$. Thus the normalized internal endpoint error is at most $35\cdot79h$. Since the continuous left slope at $x=1^-$ has length derivative $>0.014$ on $[26,32]$ (Section 4), the endpoint is the worst comparison for $n\ge26k$, and every $n\ge32k$ passes, bracketing the zero gives $\Nint(k)=k\Lint+O(1)$. (See also \texttt{check\_boundaries\_step.py} for direct verification of $\tau_{4k}$ and the margins.)
+
+\newpage
+\sect{7\quad Reproducibility}
+Run both companion scripts \texttt{check\_boundaries.py}
+and \texttt{bound\_constants.py} with Python 3.10 or later without
+disabling assertions. No third-party packages are needed.
+Define
+\[
+ J_c=c\int_0^\infty t^{c-1}e^{-t}p(t)^c\dd t=D^c,\qquad
+ N_c=\int_0^\infty t^ce^{-t}p(t)^c\dd t=J_c\E Y_c .
+\]
+The first identity integrates the derivative of $(tp(t))^c$. The second
+uses $y=e^{-t}$. In particular $a(1)=J_2-2N_2$, $b(1)=J_1-N_1$.
+The second moment $B$ is bounded by the companion calculation in
+\cite{main}, using $B=2\int_0^\infty t^2e^{-2t}p(t)^2\dd t/J_2$.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Enclosure (open interval)\\
+\midrule
+$D$ & $(0.5614594835668851,\ 0.5614594835668852)$\\
+$A$ & $(0.4756393966652500,\ 0.4756393966652501)$\\
+$B$ & $(0.2843752076825940,\ 0.2843752076825941)$\\
+$C$ & $(0.6243299885435508,\ 0.6243299885435509)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The programs round outwards on a grid of mesh $10^{-90}$. They integrate
+Taylor polynomials of degree 104 on unit intervals up to 48.
+On each complex disk of radius one about a midpoint,
+$\Re t\ge-1/2$ and $\Re\int_0^1(1-e^{-ut})\dd u/u\ge-1$ by convexity.
+The Cauchy error is bounded by $48\cdot2\cdot49^2\cdot21/2^{104}<10^{-22}$.
+Since $tp(t)\le D<1$ for $t\ge1$ (also directly by integrating
+$(1-e^{-t})/t$), each tail is below $2e^{-48}<10^{-20}$.
+
+\subh{Finite checks.}
+For each $k$ the search applies (1) at all $n<32k$ and encloses the last
+nonpositive comparison. Any unresolved sign that could change the cutoff
+is checked with exact fractions. Independent enumeration of all legal histories
+for $2\le k\le6$ and $k\le n\le20$ agrees with the recursion in 85 cases.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$k$ &2&3&4&5&6&7&8&10&50&100\\
+$\Nint(k)$&5&11&19&30&43&57&73&106&1041&2333\\
+\bottomrule
+\end{tabular}
+\end{center}
+The values illustrate the substantial finite-$k$ correction. These results
+concern expected counts in an initially empty system of equal rods.
+They have not been independently peer reviewed.
+
+{\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{main} \textit{Which gaps contain the vacant sites?} Companion research draft,
+\texttt{parking\_gaps.pdf}, Sections 2--5 and 7.
+\bibitem{P} R.~G. Pinsky,
+\href{https://arxiv.org/abs/2608.04730}{A new look at some aspects of one-dimensional random sequential adsorption and its continuum limit},
+arXiv:2608.04730 (2026), Sections 1--2.
+\bibitem{KR} C.~A.~J. Klaassen and J.~T. Runnenburg,
+\href{https://arxiv.org/abs/math/0112056}{Discrete spacings},
+Statistica Neerlandica \textbf{57}, 470--483 (2003).
+\bibitem{Kumar} G.~P. Kumar, \href{https://arxiv.org/abs/2608.22671}{Exact finite-length theory of uniform car parking},
+arXiv:2608.22671 (2026), Lemma 5.11.
+\end{thebibliography}}
+\end{document}

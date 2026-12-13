@@ -18,7 +18,9 @@ __pycache__/
 .pytest_cache/
 .venv/
 
-# Temporary files
+# Temporary and compiled files
 *.tmp
 *.swp
 *~
+*.exe
+sample_rows

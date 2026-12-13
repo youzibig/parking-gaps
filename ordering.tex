@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{accent}{RGB}{0,93,98}
+\definecolor{ink}{RGB}{24,47,64}
+\definecolor{warm}{RGB}{185,85,39}
+\pdfinfo{
+  /Title (When does a single random parking sample look ordered?)
+  /Author (OpenAI Codex)
+  /Subject (AI-generated research note; initiated and published by youzibig)
+}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}
+  user{/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{accent}#2}\pdfendlink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{accent}\sffamily RANDOM SEQUENTIAL ADSORPTION\quad / \quad FLUCTUATIONS}
+\fancyhead[R]{\footnotesize\color{accent}\sffamily RESEARCH DRAFT}
+\fancyfoot[L]{\footnotesize\color{ink}\sffamily Ordering the vacancy histogram in a single sample}
+\fancyfoot[R]{\footnotesize\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.07}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[1]{\section*{\color{accent}#1}}
+\newcommand{\subh}[1]{\smallskip\textbf{\color{ink}#1}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cs}{c_*}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink} When does a single random parking sample\\[2pt] look ordered?\par}
+{\large\color{accent} A sharp threshold and a Poisson law for failed comparisons\par}
+\smallskip
+{\small\setlength{\parskip}{2pt}
+{\sffamily\textbf{\color{accent}Research and Writing:}\enspace OpenAI Codex\hfill
+\textbf{\color{accent}Initiation and Publication:}\enspace\texttt{youzibig}\par}
+{\itshape AI-generated research note. Initiated and published by \texttt{youzibig}, who does not claim primary intellectual authorship.\par}}
+\smallskip
+\textbf{Abstract.} On a row of $n$ sites jammed by rods of length $k$, let $X_j$ count
+the gaps of length $j$. The mean of $jX_j$ increases with $j$ once the row is a few
+rod lengths long. For the entire \emph{observed} histogram to increase, the relevant
+scale is instead $C k^4\log k$. We derive the constant, the logarithmic correction
+and the limiting law of the number and locations of failed comparisons. The proof
+uses local priority constraints to control joint rare events, followed by exponential
+tilting of independent blocks. It does not assume independent gap counts.
+
+\sect{1\quad Model and main theorem}
+Starting from an empty row, choose uniformly among legal placements of one
+$k$-site rod at each step, stopping when none remain. Count maximal gaps between
+successive rods and the two end gaps, including gaps of length zero. Define
+\[
+ D_\ell=(\ell+1)X_{\ell+1}-\ell X_\ell,\qquad
+ Z=\sum_{\ell=0}^{k-2}\one_{\{D_\ell\le0\}} .
+\]
+A tie counts as a failure. In particular $Z=0$ implies every positive gap length occurs.
+Throughout, logarithms are natural and $k\to\infty$ through integers. Set
+\[
+ \begin{gathered}
+ E_1(t)=\int_t^\infty e^{-s}\dd s/s,\quad
+ A=\int_0^\infty e^{-t-2E_1(t)}\dd t,\quad
+ B=2\int_0^\infty e^{-2t-2E_1(t)}\dd t,\quad J=e^{-2\gamma_{\rm E}},\\
+ \cs=1-2A,\quad C=\frac4{J\cs^2}\simeq5345.4845,\qquad
+ h=2-2A+\frac{4(A-B)}{\cs}\simeq16.75147,\qquad
+ \lambda=\frac{n}{Ck^4}.
+ \end{gathered}
+\]
+Here $\gamma_{\rm E}$ is Euler's constant. The positivity of $\cs$ is proved on page 2.
+
+\subh{Theorem.}
+If $b_k=\lambda-\log k+\tfrac32\log\log k$ tends to a finite $b$, then
+\begin{equation}
+ Z\ \Longrightarrow\ \Poi\!\left(\frac{e^{-b}}{h\sqrt{4\pi}}\right),
+ \qquad \PP(Z=0)\ \longrightarrow\
+ \exp\!\left(-\frac{e^{-b}}{h\sqrt{4\pi}}\right).                 \tag{1}
+\end{equation}
+If $b_k\to+\infty$ the ordering probability tends to one. If $b_k\to-\infty$ it
+tends to zero. In the finite window, assign a point $h\lambda(k-1-\ell)/k$
+to every failed comparison. The limiting process on $[0,\infty)$ is Poisson
+with intensity $e^{-b-x}\dd x/(h\sqrt{4\pi})$.
+
+\subh{Boundary robustness.}
+The same laws hold if both end gaps are discarded or if the rods are placed
+on a circle. In the finite window, with the priorities coupled as on page 5,
+the entire set of failed indices agrees across these three experiments with
+probability tending to one. This contrasts with the distinct finite thresholds
+for the three mean histograms in the companion note on boundaries.
+
+\subh{Interpretation.}
+The last $O(k/\log k)$ comparisons govern the transition. At $k=10$, even
+one million sites gave only 528 fully ordered rows in 1024 trials. The asymptotic
+constant should not be used as a finite-$k$ sample size prescription.
+
+\newpage
+\sect{2\quad Mean slopes and the endpoint rate}
+Klaassen and Runnenburg \cite{KR} obtain a joint central limit theorem for a
+fixed number of gap lengths. The present question involves a growing number of
+simultaneous tail events. A related ordering problem for independent counts
+appears in Dyer and Owen \cite{DO}. We use the exact gap formula \cite{KR,P}
+and give the needed mean estimates explicitly, following the companion note
+\cite{gap}. Write $g_j=\lim_{n\to\infty}\E X_j/n$ and $d_\ell=(\ell+1)g_{\ell+1}-\ell g_\ell$.
+For $0\le j<k$,
+\[
+ g_j=2\int_0^1(1-s)s^j\Phi(s)\dd s,\qquad
+ \Phi(s)=\exp\!\left(2\sum_{i=1}^{k-1}(s^i-1)/i\right).
+\]
+For larger $j$ the integral defines an auxiliary moment. Put $C_k(s)=(1-s)^2\Phi(s)/\Phi(0)$.
+Its derivative is $-2s^{k-1}(1-s)\Phi(s)/\Phi(0)$. Thus $g_{k-1}=\Phi(0)$, and
+integration of $(s^{\ell+1}C_k)'$ gives $d_\ell=g_\ell-2g_{\ell+k}$.
+The ratio $g_{\ell+k}/g_\ell$ increases with $\ell$ by log-convexity of moments.
+
+\subh{A tail representation.}
+Let $Y_k$ be the $k$th power of a variable of density $-C_k'$.
+Its survival function is
+\[
+ S_k(y)=\exp\left(-\int_0^y\frac{2\dd v}{k(1-v^{1/k})}\right)
+ < S(y)=\exp(-2E_1(-\log y)), \qquad 0<y<1 .
+\]
+Indeed $k(1-v^{1/k})<-\log v$. For $Y$ of survival $S$, $\E Y=A$, $\E Y^2=B$.
+To see $A<1/2$, set $F(t)=S(t^2)$ and $P(t)=[3(1-t^2)+t^3(4-3t+t^2)]/6$.
+The bound $-2\log t\le1/t-t$ yields $-F'/F\ge4t^2/(1-t^2)$.
+Expansion then gives
+\[
+ -[(1-t^2)P F]'\ge [2t+t^4(1-t)^2(3+4t)/6]F.
+\]
+Integrating from 0 to 1 gives $1/2>A$. Since $g_{2k-1}/g_{k-1}=\E Y_k<A$,
+we have $d_\ell>\cs g_\ell$. In particular $jg_j$ is increasing. With
+$J_k=k^2g_{k-1}=J(1+O(k^{-1}))$ by harmonic number asymptotics, and
+$u=(k-1-\ell)/k$, this gives the uniform estimates
+\begin{equation}
+ d_\ell\ge\cs J_k/k^2,\qquad
+ v_\ell:=\ell^2g_\ell+(\ell+1)^2g_{\ell+1}\le2J_k(1-u).           \tag{2}
+\end{equation}
+
+\subh{Near the longest gaps.}
+For $0\le u\le1/4$, $g_\ell/g_{k-1}=\E Y_k^{-u}$ and
+$d_\ell/g_{k-1}=\E[Y_k^{-u}(1-2Y_k)]$. The density of $Y_k$ divided by that
+of $Y$ is $1+O((1+|\log y|)/k)$ uniformly. Indeed the hazard ratio
+$z/(1-e^{-z})$, $z=-\log y/k$, lies in $[1,1+z]$, so the hazards differ
+by at most $2/k$. The limiting density $f$ is bounded near zero. Taylor
+expansion under the integral is therefore uniform, with remainder controlled
+by $u^2(\log y)^2y^{-1/4}$.
+
+\newpage
+\sect{3\quad Locality and rare pairs}
+Using $(-\log y)f(y)=2S(y)$ gives $\E[-\log Y]=2A$ and $\E[-Y\log Y]=B$.
+Consequently, uniformly for $u=o(1)$,
+\[
+ \begin{aligned}
+ k^2d_\ell/J&=\cs+2(A-B)u+O(u^2+1/k),\\
+ v_\ell/(2J)&=1-(2-2A)u+O(u^2+1/k),\\
+ \frac{nd_\ell^2}{2v_\ell}&=\lambda\big[1+hu+O(u^2+1/k)\big].
+ \end{aligned}                                                \tag{3}
+\]
+The variance proxy $v_\ell$ has so far been only a deterministic expression.
+We next justify using it even on the tail scale in (1).
+
+\subh{Independent priorities.}
+Assign independent uniform priorities to possible rod starts, accepting rods
+in increasing order when still legal. The relative order of remaining legal starts
+is uniform after each acceptance. This realizes the stated model. In a block
+of $3k$ consecutive starts, if the minimum lies in the middle $k$ it must be
+accepted. All its conflicting starts lie inside the block. This event has
+probability $1/3$, independently on disjoint blocks. The accepted rod separates
+the two remaining regions because its conflicting starts are rejected regardless
+of the rest of the process. This is a direct localization argument of the type
+used in random packing \cite{SPY}.
+
+Partition the start line into cells of $k$ starts. For a cell $i$, record the gap
+to the right of the rod starting in it, if present. There is at most one such rod.
+Use disjoint $3k$ blocks to find separating rods bracketing the cell and the
+next two cells. Their distances in cells have exponential tails uniformly in $k$.
+Any two such choices agree inside their common bracket, by running the finite
+rule in a region containing both pairs and their priority tests. Thus the law
+on the infinite line is translation invariant even for single-site shifts. Coupling
+to a finite row costs only $O(1)$ cells in expectation at the ends. By stationarity
+and the definition of $g_j$, the probability that a cell records $j$ is $kg_j$.
+
+\subh{Two long gaps.}
+A gap $j<k$ following start $x$ requires accepted starts $x$ and $y=x+k+j$.
+The start $x$ must be earliest among $[x,x+j]$, and $y$ earliest among
+$[y-j,y]$. For example, a start in the first interval other than $x$ cannot
+conflict with $y$ or with any other accepted rod except $x$, so could not be
+rejected before $x$ was processed. The two priority sets are disjoint.
+This argument also works for any internal gap on a finite row.
+
+For two distinct records with specified lengths at least $m$, in any two given
+cells, four distinct rods require four disjoint priority tests. If the records
+share a rod, it must be the right rod of one and the left rod of the other.
+The middle priority is then smallest on the union of its two test sets.
+There are at most $O(k^2)$ choices in the first case and $O(k)$ in the second.
+The joint probability is bounded by
+\begin{equation}
+ O\!\left(k^2/(m+1)^4+k/(m+1)^3\right).                       \tag{4}
+\end{equation}
+These estimates require no independence of accepted rods.
+
+\newpage
+\sect{4\quad Independent blocks on the deviation scale}
+First take $k^4\le n\le k^6$. Write $R=\lceil(\log k)^2\rceil$ and
+$M=\lfloor k^{1/3}\rfloor$. Replace each infinite-line record by one
+computed using only priorities within $R$ cells on either side. Mark it absent
+if no pair of local separators is found bracketing the required cells.
+Using the same priorities, each replacement has error probability $O(e^{-cR})$
+for an absolute $c>0$. Call a probability \emph{negligible} if for every fixed
+$p>0$ it is bounded by $C_p k^{-p}$.
+A union bound makes the probability of any replacement failure negligible.
+
+Let $I_{ij}$ indicate label $j$ in cell $i$ and put
+$W_{i\ell}=((\ell+1)I_{i,\ell+1}-\ell I_{i,\ell})/k$.
+For any set of $m$ full cells, sum the centered truncated $W$ over it.
+The covariance of two such coordinate sums, each on the same set, is
+\begin{equation}
+ \frac m k \left(V_{\ell j}+O(k^{-1/8})\right),\qquad
+ V_{\ell\ell}=v_\ell,\quad V_{\ell,\ell+1}=-(\ell+1)^2g_{\ell+1},
+ \quad V_{\ell j}=0\ \ (|\ell-j|>1),                             \tag{5}
+\end{equation}
+with symmetry understood. Estimates for any fixed number of coordinates
+are uniform in their indices.
+
+\subh{Proof of (5).}
+Within a single cell two different labels exclude each other. The raw product
+expectation of the two scores is therefore $V_{\ell j}/k$, up to an exponentially
+small truncation error. A label probability is at most $O(\log k/k)$ since
+$\Phi(s)\le\min(1,k^{-2}(1-s)^{-2})$ in the gap integral. This bound follows
+by extending the positive sum $\sum_{i<k}s^i/i$ to infinity and using
+$\sum_{i<k}1/i\ge\log k$. The product of the means costs $O(\log^2 k/k^2)$.
+
+Distinct cells farther than $2R$ apart are independent after truncation.
+For a nearer pair and $\ell,j\ge k^{17/20}$, the joint contribution is
+$O(k^{-7/5})$ by (4), plus negligible errors. If either coordinate is smaller,
+its weight is at most $2k^{-3/20}$. Bounding the other score by its label
+indicators gives $O(k^{-1-3/20}\log k)$ without any pair estimate.
+There are at most $4R$ neighbors per cell. All resulting errors fit in (5).
+In particular the minus sign in the neighboring covariance comes from one
+shared gap length, with opposite weights in the two comparisons.
+
+\subh{Blocking.}
+Partition the full cells of the finite start range into blocks of $M$ cells
+separated by strips of $3R$ cells, allowing a last partial piece. The retained
+blocks are mutually independent, and the strips are mutually independent.
+No independence between these two families is needed. Write $S_\ell$ for
+the retained sum of centered truncated $W_{i\ell}$ multiplied by $-k/\sqrt n$.
+Since the strips occupy a fraction $O(R/M)$, (5) gives
+$\Cov(S_\ell,S_j)=V_{\ell j}+O(k^{-1/8})$.
+
+\newpage
+\sect{5\quad Uniform tail estimates}
+For $\eta=(\log k)^{-2}$ we have, simultaneously for all $\ell$,
+\begin{equation}
+ \left|D_\ell/\sqrt n-\sqrt n\,d_\ell+S_\ell\right|\le\eta
+ \quad\text{except on an event of negligible probability.}        \tag{6}
+\end{equation}
+Indeed, the centered strips have total variance $O(R/M)$ after scaling and each
+strip has absolute size $O(Rk/\sqrt n)$. Bernstein's inequality bounds the
+probability of exceeding $\eta/2$ by
+\[
+ 2\exp\!\left[-c\min(\eta^2 M/R,\eta\sqrt n/(Rk))\right]
+\]
+for each coordinate. This stays negligible after summing over $k-1$ coordinates.
+Before centering, the sum over all full cells has mean $nd_\ell$ in the
+original units up to $O(k)$ and negligible truncation error. Coupling to the
+finite row changes only $O(R)$ cells and the end gaps outside a negligible event.
+Their scaled contribution $O(Rk/\sqrt n)$ is $o(\eta)$.
+
+\subh{Joint cumulant estimate.}
+For a fixed list of $r$ distinct comparisons let $S$ be their vector and
+$\Sigma$ its covariance. A centered block in this sum has norm at most
+$B_k=O_r(Mk/\sqrt n)=O_r(k^{-2/3})$, and the sum of the second moments
+is bounded. For $\|t\|=O_r(\sqrt{\log k})$,
+\[
+ K(t)=\log\E e^{t\cdot S}=\tfrac12 t^\top\Sigma t+O_r(B_k\|t\|^3).
+\]
+The gradient and Hessian errors are $O_r(B_k\|t\|^2)$ and $O_r(B_k\|t\|)$.
+Indeed the third derivatives of the log moment generating function sum the
+third centered moments under the tilt. The density change in each block is
+bounded by $e^{2B_k\|t\|}$, so their sum in absolute norm is $O_r(B_k)$.
+
+\subh{A bound for any labels.}
+Assume now $\lambda=O(\log k)$, $n\ge k^4$.
+Apply Chernoff's inequality to the vector in (6) with each tilt equal to
+$t_0=\sqrt n\,\cs/(2k^2)$. The off-diagonal entries of $V$ are nonpositive.
+Inserting (2) and $J_k/J=1+O(1/k)$ gives
+\begin{equation}
+ \PP(D_{\ell_i}\le0,\ 1\le i\le r)
+ \le \exp\left(-\lambda\sum_{i=1}^r(1+u_i)+o(1)\right)
+       +\text{negligible error}.                               \tag{7}
+\end{equation}
+In detail, each coordinate contributes at most
+\[
+ -t_0\sqrt n\,\cs J_k/k^2+t_0^2J_k(1-u_i)
+ =-\lambda(J_k/J)(1+u_i)
+\]
+to the exponent. The cost $r t_0\eta$ tends to zero. The covariance error
+is $O_r(k^{-1/8}\log k)$ and the third-order error is
+$O_r(k^{-2/3}(\log k)^{3/2})$. For the limiting law a matching estimate
+with the normal-tail prefactor is needed only for indices near the longest
+gaps that share no labels.
+
+\subh{Three boundary conventions.}
+Use common priorities on the open row and on the circle, giving the circle
+the extra $k-1$ wraparound starts. Separating rods on the two sides of the seam
+confine any discrepancy to $O(R)$ cells outside a negligible event. Discarding
+both end gaps changes any comparison by at most $2k$. Hence (6) holds with the
+same $S$ and $\eta$ for all three conventions. In the finite window, outside
+the retained indices on page 6, (7) rules out failures simultaneously.
+For a retained index, disagreement requires $S_\ell$ to lie between the two
+thresholds in (6). The proof of (8) applies to both closed and open inequalities
+by using the corresponding rectangles. Thus disagreement costs $o(p_\ell)$
+uniformly, plus negligible error. Summing proves the coupling assertion.
+Outside the window the same strip estimates and second-moment argument apply.
+For smaller samples on page 7, a circle has the count law of an open row of
+length $n-k$ by cutting at the first rod. For interior counts omit the two
+end gaps in that argument. If only a circle is considered, at least $k-1$
+rods are necessary for every positive length to occur.
+
+\newpage
+\sect{6\quad Relative normal tails and Poisson convergence}
+Fix the factorial-moment order $r\ge1$ and a constant $L_0>0$. Work uniformly over $\lambda_0(k)\le\lambda=n/(Ck^4)\le L_0\log k$, $\max_i u_i\le u_0(k)$, and $|\ell_i-\ell_j|>1$ for distinct $i,j$, for any envelopes $\lambda_0(k)\to\infty$ and $u_0(k)\to0$ (constants below may depend on $r,L_0$, and the model constants). Put $a_i=\sqrt n\,d_{\ell_i}/\sqrt{v_{\ell_i}}$.
+Then uniformly in this range,
+\begin{equation}
+ \PP(D_{\ell_i}\le0,\ 1\le i\le r)
+  =(1+o(1))\prod_{i=1}^r\frac{\exp(-a_i^2/2)}{\sqrt{2\pi}\,a_i}.  \tag{8}
+\end{equation}
+
+\subh{Proof.}
+Divide $S_{\ell_i}$ by $\sqrt{v_{\ell_i}}$ to get $T_i$ and write $T=\sum_b X_b$ as a sum of independent centered retained blocks with $\|X_b\|\le\beta:=2\sqrt{r/J}\,\lfloor k^{1/3}\rfloor k/\sqrt n=O_r(k^{-2/3})$ and covariance $\Sigma=\operatorname{Cov}(T)=I+O_r(k^{-1/8})$ by (3) and (5). Take either threshold vector $z_i=a_i\pm\eta/\sqrt{v_{\ell_i}}$ from (6), which satisfies $\sqrt\lambda\le z_i\le 2\sqrt\lambda$ for large $k$, and tilt $T$ by $z$.
+Along the segment from $0$ to $z$, each tilted block density relative to its original law is at most $e^{2\beta\|t\|}\le2$, so $\|\nabla^3 K(t)\|_{\rm op}\le 8r\beta$. Taylor expansion gives $K(z)=\tfrac12\|z\|^2+O_r(k^{-1/8}\lambda+\beta\lambda^{3/2})$, tilted mean shift $m=\nabla K(z)-z$ with $\|m\|=O_r(k^{-1/8}\sqrt\lambda+\beta\lambda)$, and tilted covariance $H=\nabla^2 K(z)$ with $\|H-I\|_{\rm op}=O_r(k^{-1/8}+\beta\sqrt\lambda)$.
+For large $k$ all eigenvalues of $H$ lie in $[1/2,2]$. The whitened blocks $Y_b=H^{-1/2}(X_b-\E_z X_b)$ satisfy $\|Y_b\|\le2\sqrt2\,\beta$ and $\sum_b\E_z\|Y_b\|^3\le2\sqrt2\,r\beta$. Since affine maps preserve convexity, the convex-set Berry--Esseen bound \cite[Theorem 1.1]{Raic} approximates $\PP_z(U\in Q)$ for $U=T-z$ by $G\sim\mathcal N(m,H)$ uniformly over convex Borel sets $Q$ with absolute error at most $\Delta_r:=(42r^{1/4}+16)\,2\sqrt2\,r\beta$.
+
+Undoing the tilt gives $\PP(T\ge z)=e^{K(z)-\|z\|^2}I_z$, where
+\[
+ I_z=\E_z[e^{-z\cdot U}\one_{\{U\ge0\}}]
+    =\int_{\R_+^r} e^{-\sum_i y_i}\,
+     \PP_z(0\le U_i\le y_i/z_i\text{ for all }i)\dd y .
+\]
+Closed lower faces include all ties (and open faces handle strict inequalities without continuity assumptions). Replacing $U$ by $G$ changes $I_z$ by at most $\Delta_r$. Writing $x_i=E_i/z_i$ for independent unit exponentials $E_i$,
+\[
+\begin{aligned}
+ I_z^G&=\frac{(2\pi)^{-r/2}}{\prod_i z_i}(\det H)^{-1/2}
+      \E\exp[-\tfrac12(x-m)^\top H^{-1}(x-m)]\\
+      &=\frac{(2\pi)^{-r/2}}{\prod_i z_i}\bigl(1+O_r(\|H-I\|_{\rm op}+\|m\|^2+\lambda^{-1})\bigr).
+\end{aligned}
+\]
+Consequently the relative Berry--Esseen error is $\Delta_r/I_z^G=O_r(\beta\lambda^{r/2})=o(1)$ for each fixed $r$. Since $z_i^2-a_i^2=O_r(\eta\sqrt\lambda)=o(1)$ and the exceptional event in (6) has probability negligible relative to $k^{-2rL_0}(\log k)^{-r/2}$ (taking any fixed $p>2rL_0+2$), both thresholds in (6) agree and yield (8) with total relative error $O_{r,L_0}(\lambda^{-1}+\eta\sqrt\lambda+k^{-1/8}\lambda+\beta(\lambda^{3/2}+\lambda^{r/2}))$.
+
+\subh{The finite window.}
+Suppose $b_k\to b\in\R$. Retain $u\le U_k=4\log\log k/\lambda$.
+The union bound in (7) excludes all other failures with probability tending
+to one. By (3), $\lambda U_k^2=o(1)$. Thus the factors in (8) equal
+\[
+ (1+o(1))p_\ell,\qquad
+ p_\ell=\frac{\exp[-\lambda-h\lambda u]}{\sqrt{4\pi\lambda}} .
+\]
+Their sum tends to $\theta=e^{-b}/(h\sqrt{4\pi})$ by geometric summation.
+Restricting $h\lambda u$ to an interval $I$ multiplies the limit by
+$\int_I e^{-x}\dd x$. For each fixed $r$, tuples with a pair of adjacent indices
+have total contribution $O_r(k^{r-1}e^{-r\lambda+o(1)})+o(1)=o(1)$
+by (7). In the product sums, repeats and neighbors are negligible since
+$\max p_\ell\to0$ and $\sum p_\ell$ is bounded. Hence all joint factorial moments
+of the retained counts on disjoint intervals converge to those of independent
+Poisson variables. These laws are moment determinate. This proves (1) and the
+point-process assertion, including tightness in the tail by the first-moment bound.
+
+\newpage
+\sect{7\quad Outside the window}
+The probability of correct order need not be assumed monotone in $n$. The
+following bounds apply along arbitrary sequences, taking subsequences to
+separate regimes when necessary.
+
+\subh{Above.}
+Suppose $b_k\to+\infty$. If $\lambda\le2\log k$, discard $u>U_k$ as on
+page 6. The remaining expected number of failures is
+$O(k e^{-\lambda}/\lambda^{3/2})=o(1)$ by (8).
+If $\lambda\ge2\log k$ and $n\le k^6$, use the tilt on page 5 frozen at
+$n_0=2C k^4\log k$ in place of $n$ in $t_0$. The required standardized
+displacements are at least as large as those using $n_0$, while (5) and (6)
+hold at the actual $n$. The resulting bound is $k^{-2+o(1)}$ per comparison.
+
+If $n>k^6$, work directly on the infinite line. For one coordinate the variance
+of the sum over $m$ cells is $O(m/k)$. Indeed the near pairs obey the proof
+of (5), and for distance $d>2R$ a truncation at radius $\lfloor d/3\rfloor$
+bounds the covariance by $O(e^{-cd})$. The discrepancy at the row ends
+has bounded second moment in cell units by the geometric separator tail.
+Thus $\E D_\ell=nd_\ell+O(k)$ and $\Var D_\ell=O(n+k^2)$.
+Chebyshev and (2), summed over $\ell$, give $O(k^5/n)=o(1)$.
+
+\subh{Below, with $\lambda\to\infty$.}
+Suppose $b_k\to-\infty$. Use every other index in $u\le1/\lambda$.
+Their expected failure count is bounded below by a constant times
+$k e^{-\lambda}/\lambda^{3/2}\to\infty$ by (3) and (8). The joint estimate
+(8) for pairs bounds the variance by the mean plus $o(1)$ times its square.
+Thus the probability of no failures tends to zero.
+
+\subh{Below, with bounded $\lambda$.}
+Write $q=n/k^2$. Ordering is impossible unless
+$n\ge (k-2)k+k(k-1)/2$, since at least $k-1$ gaps and their total length
+are required. For larger $n$ fix any finite number of labels $k-j$ with
+$j\ge1$ fixed. Apply the same truncation and blocking as before to their
+unweighted counts. Edge cells cost $O(R/k)$ in expected absolute error by
+the two-priority test on page 3. An end gap $m=k-j$ itself has probability
+at most $1/(m+1)$ by the one-sided test on the first $m+1$ starts, or its
+reflection. The finite-to-infinite discrepancies for these labels thus vanish
+in probability, including truncation errors.
+
+The expected total count of the selected labels in one retained block is
+$O(M/k)$. Its second factorial moment is $O(M^2/k^2)$ by (4).
+The sum of these second bounds over blocks is $O(qM/k)$. Over all complete
+cells of the truncated infinite model the individual means are $ng_{k-j}+O(1/k)\sim Jq$.
+The centered strips have variance $O(qR/M)$ by the same bounds applied to
+strips of length at most $3R$.
+
+\newpage
+\sect{8\quad Small samples and direct checks}
+If $q$ has a finite limit $q_0$, the strips are empty of selected labels with
+probability tending to one. Retained blocks with two or more selected records
+have vanishing total probability and vanishing expected contribution, since
+$qM/k\to0$. The independent blocks thus give independent $\Poi(Jq_0)$
+limits for the selected counts. Indeed their joint generating function is,
+up to $o(1)$ on $[0,1]^r$, a product of terms
+$1+\sum_j p_{ij}(s_j-1)$ with $\max_{ij}p_{ij}\to0$ and
+$\sum_i p_{ij}\to Jq_0$ for each $j$. The probability that all $r$ selected
+counts are positive tends to $(1-e^{-Jq_0})^r$. Let $r$ grow after this limit.
+
+If $q\to\infty$ the centered counts divided by $\sqrt q$ converge jointly to
+independent normals of variance $J$. The diagonal raw second moments summed
+over independent retained blocks are $Jq+o(q)$ for each label, and cross
+terms and summed squares of block means are $O(qM/k)$. The Lindeberg condition
+holds since for a block total $H\ge2$, $H^2\le2H(H-1)$, and singletons
+are negligible on the $\sqrt q$ scale. The centered strips vanish on this
+scale. For fixed disjoint pairs of labels at the top end, $D_\ell/\sqrt n$
+therefore have independent normal limits along subsequences with
+$\lambda\to\lambda_0<\infty$, each of variance $2J$ and mean
+$\sqrt{C\lambda_0}\,J\cs$ by (3). Each sign has positive probability, so an
+arbitrarily large fixed number of pairs again forces the full ordering
+probability to zero. This completes the theorem.
+
+\subh{Direct experiment at $k=10$.}
+A first placement gives two subrows with independent internal priority orders.
+The supplied C++ program samples this exact recursion. Bars show observed
+fractions of completely ordered rows, with ties counted as failures.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Sites & Rows & Ordered & Fraction of rows\\
+\midrule
+33 & 20,000 & 0 & \quad 0\\
+10,000 & 20,000 & 78 & \textcolor{accent}{\rule{0.66pt}{6pt}}\quad 0.0039\\
+100,000 & 4,096 & 329 & \textcolor{accent}{\rule{13.65pt}{6pt}}\quad 0.0803\\
+400,000 & 4,096 & 1,232 & \textcolor{accent}{\rule{51.13pt}{6pt}}\quad 0.3008\\
+1,000,000 & 1,024 & 528 & \textcolor{accent}{\rule{87.66pt}{6pt}}\quad 0.5156\\
+4,000,000 & 1,024 & 884 & \textcolor{accent}{\rule{146.76pt}{6pt}}\quad 0.8633\\
+\bottomrule
+\end{tabular}
+\end{center}
+In contrast the expected histogram is ordered for every $n\ge33$ \cite{gap}.
+A single row requires at least 125 sites even for the event to be possible.
+At a million sites the estimated standard error is $0.0156$. These experiments
+illustrate the distinction between two observables. They do not establish
+the large-$k$ law or its logarithmic correction.
+
+\newpage
+\linespread{1.00}\selectfont
+\setlength{\parskip}{4pt}
+\sect{9\quad Numerical audit and related work}
+Let $M_a(n)=\E D_a(n)$ and $Q_{ab}(n)=\E[D_a(n)D_b(n)]$. If $m=n-k\ge0$
+then conditioning on the first rod gives the exact recurrences
+\[
+ \begin{aligned}
+ (m+1)M_a(n)&=2\sum_{i=0}^m M_a(i),\\
+ (m+1)Q_{ab}(n)&=2\sum_{i=0}^m\big[Q_{ab}(i)+M_a(i)M_b(m-i)\big].
+ \end{aligned}
+\]
+For $n<k$ the row is a single gap. The program \texttt{check\_ordering.py}
+evaluates the linear convolution and the recurrences using prefix
+sums and FFTs. Direct legal-move enumeration with exact fractions checks
+all $4\le k\le8$ and $0\le n\le22$ (115 cases, largest absolute discrepancy
+below $3\times10^{-14}$ in this run).
+
+For a quantity $F$ put $[F]=(F(200k)-F(100k))/(100k)$ to reduce end effects.
+Take $a=k-2$, and let $V_j(n)=\Cov(D_a(n),D_{a-j}(n))$. The following
+diagnostic probes (3) and the sign structure in (5).
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $k^2[M_a]$ & $[V_0]$ & $[V_1]$ & $[V_2]$\\
+\midrule
+10   & .0442062 & .5304062 & $-.2477109$ & .0000029\\
+30   & .0235000 & .5979903 & $-.2933762$ & .0000009\\
+100  & .0176684 & .6208224 & $-.3087484$ & .0000000\\
+300  & .0161166 & .6272654 & $-.3130806$ & .0000000\\
+1000 & .0155848 & .6295120 & $-.3145906$ & .0000000\\
+3000 & .0154340 & .6301531 & $-.3150214$ & .0000000\\
+\midrule
+Bulk prediction & $J\cs$ & $2J$ & $-J$ & 0\\
+& .0153587 & .6304735 & $-.3152368$ & .0000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite-row differences are numerical comparisons with bulk coefficients,
+not a claim that either finite aspect ratio realizes the infinite-volume limit
+exactly. The script also prints a normal-tail diagnostic for a linearized rate.
+It is distinct from the direct experiment in \texttt{sample\_rows.cpp}.
+
+\subh{Review status.}
+This is a research draft. The main new claim to audit is the uniform probability
+estimate (8) for growing $k$. The numerical diagnostics test its ingredients.
+They cannot certify novelty or substitute for review of the proof.
+
+{\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{KR} C.~A.~J. Klaassen and J.~T. Runnenburg,
+\href{https://arxiv.org/abs/math/0112056}{Discrete spacings},
+Statistica Neerlandica \textbf{57}, 470--483 (2003).
+\bibitem{P} R.~G. Pinsky, \href{https://arxiv.org/abs/2608.04730}{A new look at some aspects of one-dimensional random sequential adsorption and its continuum limit}, arXiv:2608.04730v1 (2026).
+\bibitem{DO} J.~S. Dyer and A.~B. Owen,
+\href{https://arxiv.org/abs/1101.2481}{Correct ordering in the Zipf--Poisson ensemble},
+JASA \textbf{107}, 1510--1517 (2012).
+\bibitem{SPY} T. Schreiber, M.~D. Penrose and J.~E. Yukich,
+\href{https://arxiv.org/abs/math/0610680}{Gaussian limits for multidimensional random sequential packing at saturation}, extended version (2006).
+\bibitem{Raic} M. Rai\v c, \href{https://arxiv.org/abs/1802.06475}{A multivariate Berry--Esseen theorem with explicit constants}, Theorem 1.1, Bernoulli \textbf{25} (2019).
+\bibitem{gap} \emph{Which gaps contain the vacant sites?} Companion research draft, sections 2--4.
+\end{thebibliography}}
+\end{document}

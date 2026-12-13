@@ -4,7 +4,11 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
 \definecolor{accent}{RGB}{0,93,98}
 \definecolor{ink}{RGB}{24,47,64}
-\pdfinfo{/Title (Which gaps contain the vacant sites?)}
+\pdfinfo{
+  /Title (Which gaps contain the vacant sites?)
+  /Author (OpenAI Codex)
+  /Subject (AI-generated research note; initiated and published by youzibig)
+}
 \newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}
   user{/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{accent}#2}\pdfendlink}
 \usepackage{fancyhdr}
@@ -32,7 +36,12 @@
 \setlength{\belowdisplayshortskip}{4pt}
 {\LARGE\bfseries\color{ink} Which gaps contain the vacant sites?\par}
 {\large\color{accent} Sharp slope bounds and finite-size thresholds in one-dimensional parking\par}
-\medskip
+\vspace{2pt}
+{\footnotesize\setlength{\parskip}{1pt}
+{\sffamily\textbf{\color{accent}Research and Writing:}\enspace OpenAI Codex\hfill
+\textbf{\color{accent}Initiation and Publication:}\enspace\texttt{youzibig}\par}
+{\itshape AI-generated research note. Initiated and published by \texttt{youzibig}, who does not claim primary intellectual authorship.\par}}
+\vspace{2pt}
 \textbf{Abstract.} In jammed random sequential adsorption of identical rods, short gaps
 are more numerous. We prove that longer gaps nevertheless account for more vacant
 sites at each successive length in the thermodynamic limit. We give the best uniform
@@ -49,7 +58,7 @@ gaps of length $\ell$ and $g_\ell=\lim_{n\to\infty}G_\ell(n)/n$, suppressing $k$
 The probability that a uniformly chosen site lies in a gap of length $\ell$ is
 $\ell G_\ell(n)/n$. This choice of sampling gives the length weight.
 
-Pinsky \cite[p.~5, after Table 1]{P} asked about the increase of $\ell g_\ell$
+Pinsky \cite[p.~5, after Table 1]{P} noted that the increase of $\ell g_\ell$ was unproved
 on $\{0,\ldots,k-1\}$. A subsequent AI-generated preprint \cite{MM} gives a difference
 identity, reduces the question to the last comparison and verifies it through $k=20$.
 We use that reduction. The decrease of the total coverage as $k$ increases is a
@@ -94,8 +103,8 @@ Gap length $\ell$. Each pair shows expected counts of gaps and vacant sites per 
 
 \newpage
 \sect{2\quad A survival probability controls every difference}
-The gap formula of Klaassen and Runnenburg \cite{KR}, also given in
-\cite[Theorem 2]{P}, is
+The gap formula of Klaassen and Runnenburg \cite{KR} for positive lengths,
+given also for length zero in \cite[Theorem 2]{P}, is
 \begin{equation}
  g_j=2\int_0^1(1-s)s^j\Phi_k(s)\dd s,\qquad
  \Phi_k(s)=\exp\left(2\sum_{i=1}^{k-1}\frac{s^i-1}{i}\right).       \tag{3}
@@ -446,7 +455,7 @@ This draft has not been peer reviewed. The literature search does not establish 
 \setlength{\itemsep}{2pt}
 \bibitem{P} R.~G. Pinsky, \href{https://arxiv.org/abs/2608.04730}{A new look at some aspects of one-dimensional random sequential adsorption and its continuum limit}, arXiv:2608.04730v1 (2026), pp.~4--6.
 \bibitem{MM} Machina Mathematica, Korea Superintelligence Labs,
-\href{https://ideosphere.ai/papers/pinsky-monotone}{The bonded-molecule density of one-dimensional random sequential adsorption is decreasing in $k$, and an exact reduction for the gap densities}, Ideosphere, version 2 (2026). Abstract and public results ledger, snapshot of 7 September.
+The bonded-molecule density of one-dimensional random sequential adsorption is decreasing in $k$, and an exact reduction for the gap densities, Ideosphere, version 2 (2026). Indexed abstract and results ledger of 7 September. The original listing now redirects.
 \bibitem{KR} C.~A.~J. Klaassen and J.~T. Runnenburg,
 \href{https://doi.org/10.1111/1467-9574.00240}{Discrete spacings},
 Statistica Neerlandica \textbf{57}, 470--483 (2003).
