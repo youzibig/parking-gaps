@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{accent}{RGB}{0,93,98}
+\definecolor{ink}{RGB}{24,47,64}
+\pdfinfo{/Title (Which gaps contain the vacant sites?)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}
+  user{/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{accent}#2}\pdfendlink}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{accent}\sffamily STATISTICAL MECHANICS\quad / \quad RANDOM SEQUENTIAL ADSORPTION}
+\fancyhead[R]{\footnotesize\color{accent}\sffamily RESEARCH DRAFT}
+\fancyfoot[L]{\footnotesize\color{ink}\sffamily Length-weighted gaps in one dimension}
+\fancyfoot[R]{\footnotesize\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.13}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[1]{\section*{\color{accent}#1}}
+\newcommand{\subh}[1]{\smallskip\textbf{\color{ink}#1}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cstar}{c_*}
+\newcommand{\barpair}[2]{\begin{tabular}[b]{@{}c@{}}\textcolor{ink}{\rule{6pt}{#1pt}}\,\textcolor{accent}{\rule{6pt}{#2pt}}\end{tabular}}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink} Which gaps contain the vacant sites?\par}
+{\large\color{accent} Sharp slope bounds and finite-size thresholds in one-dimensional parking\par}
+\medskip
+\textbf{Abstract.} In jammed random sequential adsorption of identical rods, short gaps
+are more numerous. We prove that longer gaps nevertheless account for more vacant
+sites at each successive length in the thermodynamic limit. We give the best uniform
+lower bound on the slope relative to the gap density, and show that all higher
+differences alternate in sign. On a finite row the ordering can fail. We determine the
+last failure exactly and obtain the corresponding sharp interval length
+$2+\sqrt e$ for continuous parking. All sign and threshold results have analytic proofs.
+
+\sect{1\quad The observable and the results}
+On a row of $n$ sites place a rod uniformly among all available runs of $k$ consecutive
+sites, $k\ge2$. Repeat until no rod fits. Count the two boundary gaps as well as
+internal gaps, allowing zero lengths. Write $G_\ell(n)$ for the expected number of
+gaps of length $\ell$ and $g_\ell=\lim_{n\to\infty}G_\ell(n)/n$, suppressing $k$.
+The probability that a uniformly chosen site lies in a gap of length $\ell$ is
+$\ell G_\ell(n)/n$. This choice of sampling gives the length weight.
+
+Pinsky \cite[p.~5, after Table 1]{P} asked about the increase of $\ell g_\ell$
+on $\{0,\ldots,k-1\}$. A subsequent AI-generated preprint \cite{MM} gives a difference
+identity, reduces the question to the last comparison and verifies it through $k=20$.
+We use that reduction. The decrease of the total coverage as $k$ increases is a
+separate question treated in \cite{MM}.
+
+\subh{Theorem 1 (infinite row).}
+Let $\Delta u_\ell=u_{\ell+1}-u_\ell$ and $w_\ell=\ell g_\ell$.
+For $r,\ell\ge0$ with $\ell+r+1\le k-1$,
+\begin{equation}
+ (-1)^r\Delta^{r+1}w_\ell
+ >\cstar\,(-1)^r\Delta^r g_\ell>0,\qquad
+ \cstar=1-2\int_0^\infty e^{-t-2E_1(t)}\dd t
+ \simeq 0.04872120667 ,                                     \tag{1}
+\end{equation}
+where $E_1(t)=\int_t^\infty e^{-u}\dd u/u$. No larger constant works uniformly,
+even for $r=0$. Thus $w$ increases strictly, with strictly decreasing increments.
+
+\subh{Theorem 2 (finite row).}
+Let $N(k)$ be the least integer such that $(\ell G_\ell(n))_{\ell=0}^{k-1}$
+is strictly increasing for every $n\ge N(k)$. With $H_j=\sum_{i=1}^j1/i$ and $H_0=0$,
+\begin{equation}
+ N(2)=3,\qquad N(k)=2k-1+\min\{m\ge k-1:H_m-H_{k-2}>1/2\}\quad(k\ge3).
+ \tag{2}
+\end{equation}
+In particular $N(k)/k\to2+\sqrt e$. Section 5 gives both continuous counterparts.
+
+\begin{center}
+\small
+\textbf{Ten-site rods on an infinite row}\qquad
+\textcolor{ink!50}{\rule{7pt}{7pt}} $100g_\ell$\quad
+\textcolor{accent}{\rule{7pt}{7pt}} $100\ell g_\ell$\\[6pt]
+{\colorlet{ink}{ink!50}
+\begin{tabular}{@{}*{10}{c}@{}}
+\barpair{37.43}{0}&\barpair{24.76}{24.76}&\barpair{18.97}{37.95}&
+\barpair{15.43}{46.30}&\barpair{12.99}{51.95}&\barpair{11.18}{55.89}&
+\barpair{9.78}{58.65}&\barpair{8.66}{60.59}&\barpair{7.74}{61.93}&\barpair{6.98}{62.81}\\
+\hline
+0&1&2&3&4&5&6&7&8&9\\
+\end{tabular}}\\[2pt]
+Gap length $\ell$. Each pair shows expected counts of gaps and vacant sites per 100 sites.
+\end{center}
+
+\newpage
+\sect{2\quad A survival probability controls every difference}
+The gap formula of Klaassen and Runnenburg \cite{KR}, also given in
+\cite[Theorem 2]{P}, is
+\begin{equation}
+ g_j=2\int_0^1(1-s)s^j\Phi_k(s)\dd s,\qquad
+ \Phi_k(s)=\exp\left(2\sum_{i=1}^{k-1}\frac{s^i-1}{i}\right).       \tag{3}
+\end{equation}
+We extend the integral to all integers $j\ge0$. Entries with $j\ge k$ are auxiliary
+moments only. The following calculation recovers the reduction in \cite{MM}.
+Put $C_k(s)=(1-s)^2\Phi_k(s)/\Phi_k(0)$. Direct differentiation gives
+\[
+ C_k'(s)=-2s^{k-1}(1-s)\Phi_k(s)/\Phi_k(0).
+\]
+Integrating the derivative of $s^{\ell+1}C_k(s)$ from 0 to 1 yields
+$(\ell+1)(g_\ell-g_{\ell+1})=2g_{\ell+k}$, hence
+\[
+ \Delta w_\ell=g_\ell-2g_{\ell+k}.
+\]
+Applying $\Delta^r$ and dividing by the positive moment $(-1)^r\Delta^r g_\ell$
+gives
+\begin{equation}
+ \frac{(-1)^r\Delta^{r+1}w_\ell}{(-1)^r\Delta^r g_\ell}
+  =1-2\E_{\ell,r}[s^k],\qquad
+ \mathrm{d}\nu_{\ell,r}(s)\ \propto\ s^\ell(1-s)^{r+1}\Phi_k(s)\dd s. \tag{4}
+\end{equation}
+Here $\E_{\ell,r}$ uses the probability law $\nu_{\ell,r}$. Tilting by $s$ increases
+the mean of $s^k$, and tilting by $1-s$ decreases it, by the sign of their covariance.
+Both inequalities are strict. To see this, let $X,X'$ be independent samples from
+the same law and take an increasing function $a$ and a positive tilt $b$. Then
+\[
+ \frac{\E[a(X)b(X)]}{\E b(X)}-\E a(X)
+ =\frac{\E[(a(X)-a(X'))(b(X)-b(X'))]}{2\E b(X)}.
+\]
+The right side has the sign of the monotonicity of $b$ for strictly increasing $a$.
+The largest physical mean in (4) is therefore at $(k-2,0)$.
+
+\subh{A useful extra step.}
+At $(k-1,0)$ the density is $-C_k'(s)$, since $C_k(0)=1$ and $C_k(1)=0$.
+For the random variable $Y=s^k$ the survival probability is therefore
+\begin{equation}
+ S_k(y)=C_k(y^{1/k})=\exp\left(-\int_0^y h_k(u)\dd u\right),\qquad
+ h_k(u)=\frac{2}{k(1-u^{1/k})}.                               \tag{5}
+\end{equation}
+For $0<u<1$, $h_k(u)$ decreases to $h(u)=2/(-\log u)$, since
+$k(1-u^{1/k})=\int_0^{-\log u}e^{-v/k}\dd v$.
+Thus $S_k$ increases to $S(y)=\exp[-2E_1(-\log y)]$.
+The mean in (4) is strictly less than $A=\int_0^1 S(y)\dd y=(1-\cstar)/2$.
+
+\subh{Why $A<1/2$ without quadrature.}
+Set $F(t)=S(t^2)$. The inequality $-2\log t\le 1/t-t$ for $0<t<1$
+follows by differentiation. It gives $-F'/F\ge4t^2/(1-t^2)$. For
+$P(t)=[3(1-t^2)+t^3(4-3t+t^2)]/6>0$, direct expansion gives
+\[
+ -\big[(1-t^2)P(t)F(t)\big]'
+ \ \ge\ \big(2t+t^4(1-t)^2(3+4t)/6\big)F(t).
+\]
+The integral on the left is $P(0)=1/2$. The first term on the right integrates to $A$
+and the second is strictly positive. This proves the inequalities in (1).
+
+\newpage
+\sect{3\quad Sharpness and the approach to the limit}
+Let $f_k=h_kS_k$ and $f=hS$ denote the probability densities from (5) and its
+limit. For $Y$ with density $f$, let $T=-\log Y$ and $B=\E Y^2$. Equation (4)
+identifies the smallest ratio in (1) at fixed $k$ as
+\begin{equation}
+ c_k=\frac{(k-1)g_{k-1}-(k-2)g_{k-2}}{g_{k-2}}
+ =1-2\frac{\int_0^1 y^{1-1/k} f_k(y)\dd y}
+              {\int_0^1 y^{-1/k} f_k(y)\dd y}.                 \tag{6}
+\end{equation}
+The factor $y^{-1/k}=1/s$ moves the auxiliary law from $\ell=k-1$ to the
+last physical comparison.
+
+\subh{Proposition.} The sequence $c_k$ decreases strictly and
+\begin{equation}
+ c_k=\cstar+\frac{4A^2-B}{k}+O(k^{-2}),\qquad
+ 4A^2-B\simeq0.62055613496.                                    \tag{7}
+\end{equation}
+
+\subh{Order in $k$.}
+For $b>k$, the ratio $S_b/S_k$ is increasing by (5). The ratio $h_b/h_k$
+is also increasing in $y$. Indeed its logarithmic derivative in $t=-\log y$ is
+\[
+ \frac{1/k}{e^{t/k}-1}-\frac{1/b}{e^{t/b}-1}<0
+\]
+by strict decrease of $x/(e^{tx}-1)$ for $x>0$. Hence the density ratio of the
+two tilted laws in (6) is proportional to $y^{1/k-1/b} f_b/f_k$, a strictly
+increasing function. Tilting by it strictly increases the mean of $Y$.
+
+\subh{Expansion.}
+Write $z=t/k$ and $R(z)=z/(1-e^{-z})$. On $z\ge0$ we have
+$R(z)=1+z/2+O(z^2)$, by Taylor expansion at zero and linear growth at infinity.
+Thus $h_k(y)=h(y)+1/k+O(t/k^2)$. Since
+$\int_0^1(-\log y)\dd y=1$, integration gives uniformly in $0<y<1$
+\[
+ S_k(y)/S(y)=1-y/k+O(k^{-2}).
+\]
+Multiplying by $e^zR(z)$ now gives
+\[
+ \frac{y^{-1/k}f_k(y)}{f(y)}
+ =1+\frac{3t/2-y}{k}
+   +O\!\left(\frac{(1+t^2)e^{t/2}}{k^2}\right).
+\]
+Indeed $e^zR(z)-1-3z/2=O(z^2e^z)$ on the positive half-line. The error
+majorant is integrable against $f$ since $f$ is bounded near zero and the
+factor in $t$ stays bounded near $y=1$.
+
+The identity $(-\log y)f(y)=2S(y)$ implies $\E T=2A$ and $\E[YT]=B$
+by the survival formulas for the first two moments. The numerator of the fraction
+in (6) is $A+B/(2k)+O(k^{-2})$, its denominator $1+2A/k+O(k^{-2})$.
+This proves (7) and sharpness in Theorem 1. The sign in (7) can also be seen
+from $B-2A^2=\mathrm{Cov}(Y,T)<0$, since $T$ decreases with $Y$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rod length $k$ & 5 & 10 & 20 & 50 & 100 & 500\\
+\midrule
+Minimum ratio $c_k$ & .18709 & .11421 & .08059 & .06127 & .05496 & .04996\\
+$k(c_k-\cstar)$ & .69187 & .65487 & .63737 & .62720 & .62386 & .62122\\
+\bottomrule
+\end{tabular}\\[2pt]
+Direct quadrature of (3). The last row approaches the coefficient in (7).
+\end{center}
+
+\newpage
+\sect{4\quad Locating the last failure on a finite row}
+Fix $0\le\ell\le k-2$. Write $d_n=(\ell+1)G_{\ell+1}(n)-\ell G_\ell(n)$
+and $U_m=\sum_{n=0}^m d_n$. For $n<k$ the row is a single gap, including
+the empty row when $n=0$. Hence $d_n=(\ell+1)\mathbf1_{n=\ell+1}
+-\ell\mathbf1_{n=\ell}$ there and $U_{k-1}=1$. The first rod leaves two
+subrows whose lengths are each uniform on $\{0,\ldots,n-k\}$. Subsequent
+placements inside either row have the same marginal rule, so
+\begin{equation}
+ d_n=\frac{2U_{n-k}}{n-k+1}\qquad (n\ge k).                     \tag{8}
+\end{equation}
+
+\subh{Two blocks.}
+For $0\le j,r<k$, summing (8) gives
+\[
+ A_j:=U_{k+j}=
+ \begin{cases}1&j<\ell,\\-1+2(H_{j+1}-H_\ell)&j\ge\ell,\end{cases}
+ \qquad
+ B_r:=U_{2k+r}= A_{k-1}+2\sum_{j=0}^r\frac{A_j}{k+j+1}.
+\]
+If $r<\ell$, then $B_r=-1+2(H_{k+r+1}-H_\ell)$. If $r\ge\ell$, use
+$A_j\ge-1$ for $j\ge\ell$ to obtain
+\[
+ B_r\ge-1+2(2H_{k+\ell}-H_\ell-H_{2k})
+       \ge b_k:=-1+2(H_{2k}-H_k)>0 .
+\]
+The second inequality sums $2/(k+i)\le1/i$ over $\ell<i\le k$. The
+strict sign holds because at least one of the $k$ summands of $H_{2k}-H_k$
+exceeds $1/(2k)$.
+
+\subh{No later reversal.}
+For $j<\ell$, $H_{k+j+1}-H_\ell\ge\log((k+j+2)/(\ell+1))
+\ge\log(1+(j+1)/k)$. The negative parts of the $B_j$ are thus bounded by
+right-endpoint values of the decreasing function $q(x)=(1-2\log(1+x))_+$.
+For $0\le r<k$,
+\[
+ U_{3k+r}=B_{k-1}+2\sum_{j=0}^r\frac{B_j}{2k+j+1}
+ \ \ge\ b_k-\int_0^1 q(x)\dd x=b_k-(2\sqrt e-3).
+\]
+For $k\ge6$ this is positive since $b_k$ increases
+($b_{k+1}-b_k=2/(2k+1)-1/(k+1)$) and $b_6>0.30>2\sqrt e-3$.
+For $2\le k\le5$ even the branch $j<\ell$ has
+$B_j\ge-1+2(H_{k+1}-H_{k-2})\ge7/30$. Equation (8) propagates positivity
+of $U$ from this whole block to every later index.
+
+\subh{Sharp threshold.}
+For $k\ge3$ the minimizing $m$ in (2) lies in $[k,2k-2]$ since
+$1/(k-1)\le1/2$ and $H_{2k-2}-H_{k-2}\ge k/(2k-2)>1/2$.
+On $3k-2\le n<3k$ the relevant $A_{n-2k}$ is smallest at $\ell=k-2$.
+On $3k\le n<4k$ only the branch $r=n-3k<\ell$ can fail, again worst at
+$\ell=k-2$ if present. In both cases the critical expression is
+$-1+2(H_{n-2k+1}-H_{k-2})$. At $n=N(k)-1$ it is nonpositive and applies to
+$\ell=k-2$. From $N(k)$ on every comparison holds. For $k=2$, (8) gives
+$d_2=0$ and $d_n>0$ for $n\ge3$. Finally $H_m-H_{k-2}=\log(m/k)+O(1/k)$
+in the stated range, proving the limit in (2).
+
+\subh{Example.}
+For $k=10$ the difference $9G_9(n)-8G_8(n)$ is $-971/148005$ at $n=32$
+and $6073/1081080$ at $n=33$. The latter is the first row length from which the
+ordering persists. A single random realization need not be ordered.
+
+\newpage
+\sect{5\quad Unit-length cars on a continuous interval}
+Use the same rule in continuous space, parking unit intervals at uniformly chosen
+admissible left endpoints. Write $x$ for gap length and $L$ for road length.
+
+\subh{Infinite road.}
+Set $\beta(t)=\exp[-2\int_0^t (1-e^{-v})\dd v/v]$. The jammed count density per unit
+length, before normalization to a probability density, is \cite[Eq.~(1.8)]{P}
+\[
+ g(x)=2\int_0^\infty t e^{-xt}\beta(t)\dd t,\qquad 0<x<1.
+\]
+At $x=1$ use the left limit. Logarithmic differentiation shows
+$t^2\beta(t)=J S(e^{-t})$ for a constant $J>0$. Hence
+$g(x)=J\int_0^1 y^{x-1} f(y)\dd y$.
+The relation $(-\log y)f(y)=2S(y)$ and integration by parts give
+$xg'(x)=-2g(x+1)$ with the integral extended to $x>0$.
+All differentiations on compact subsets of $x>0$ are justified by exponential decay.
+As in (4), for $r\ge0$,
+\[
+ \frac{(-1)^r(xg)^{(r+1)}(x)}{(-1)^r g^{(r)}(x)}
+ =1-2\frac{\int_0^1 y^x(-\log y)^r f(y)\dd y}
+                {\int_0^1 y^{x-1}(-\log y)^r f(y)\dd y}\ \ge\ \cstar.
+\]
+Indeed $y^{x-1}(-\log y)^r$ is decreasing for $x\le1$.
+Equality occurs only for $x=1,r=0$.
+
+\subh{Theorem 3 (finite road).}
+Including both boundary gaps, the length-weighted expected count density on
+$0<x<1$ increases strictly for every $L\ge2+\sqrt e$. For each $3\le L<2+\sqrt e$
+it decreases near $x=1$. Thus the cutoff is sharp.
+
+\subh{Proof.}
+For $L>1$ let $g_L$ denote the expected gap count density. A subinterval of length
+$u<1$ contributes the point mass at $u$. Averaging over the first placement gives
+\[
+ \frac{L-1}{2}g_L(x)=\mathbf1_{x<L-1}+\int_1^{L-1}g_u(x)\dd u
+\]
+with an empty integral interpreted as zero. In particular
+$g_{1+r}(x)=2\mathbf1_{x<r}/r$ for $0<r\le1$.
+Put $D_L=(L-1)\partial_x(xg_L)/2$. For $0\le r\le1$, direct integration gives
+\[
+ D_{2+r}=1+2(\log(r/x)-1)\mathbf1_{x<r},\qquad
+ D_{3+r}=-1+2\log(1/x)+2\int_0^r\frac{D_{2+s}}{1+s}\dd s.
+\]
+In the first formula the extra term is zero when $r\le x$ and the formula is
+needed only almost everywhere. The functions $xg_L$ for $L\ge2$ are locally
+absolutely continuous in $x$ by this recursion, with locally bounded derivatives
+on each bounded block of $L$.
+
+For $r\le x$, $D_{3+r}=-1+2\log((1+r)/x)$. For $r>x$, using $D_{2+s}\ge-1$
+gives $D_{3+r}\ge-1+2\log((1+x)^2/[x(1+r)])\ge-1+2\log2$.
+In the first branch the derivative is smallest as $x$ approaches 1.
+Its limiting value $-1+2\log(1+r)$ vanishes precisely at $r=\sqrt e-1$.
+This proves both signs on $[3,4]$. Next, using $q$ from Section 4,
+\[
+ D_{4+r}=D_4+2\int_0^r \frac{D_{3+s}}{2+s}\dd s
+ \ge-1+2\log2-\int_0^1q(s)\dd s>0.
+\]
+Since $D_{L+1}=D_L+\int_{L-1}^L 2D_u\dd u/(u-1)$
+for $L\ge4$, positivity propagates to all subsequent lengths.
+
+\newpage
+\sect{6\quad Where is the peak before jamming?}
+The same bound determines the mode of the entire length-weighted distribution
+at all positive times. Here time is measured in attempts per lattice start site,
+or per unit length on the continuous line. The systems are infinite and initially
+empty. Attempts form independent rate-one Poisson processes at lattice starts
+or a unit-intensity Poisson process in space and time.
+
+\subh{Lattice.}
+Let $z=e^{-\tau}$ and write $g_m(\tau)$ for the density of gaps of length $m$ at time
+$\tau>0$. The standard empty-interval solution \cite{DC} gives
+\begin{equation}
+ g_m(\tau)=
+ \begin{cases}
+  2\int_z^1(1-s)s^m\Phi_k(s)\dd s,&0\le m\le k-1,\\
+  (1-z)^2 z^{m-k+1}\Phi_k(z),&m\ge k-1 .
+ \end{cases}                                                   \tag{9}
+\end{equation}
+For clarity, the probability of an empty run of $j$ specified sites is
+$E_j=z^{j-k+1}\Phi_k(z)$ for $j\ge k-1$. This solves the empty-run equations
+$E_j'=-(j-k+1)E_j-2\sum_{i=1}^{k-1}E_{j+i}$ with $E_j(0)=1$.
+Uniqueness among bounded solutions follows from the integral equations with
+diagonal decay and the supremum norm estimate with coefficient $2(k-1)$.
+Taking $E_m-2E_{m+1}+E_{m+2}$ gives the tail. A gap with $m<k$ can only be
+created, at rate $2(E_{m+k}-E_{m+k+1})$, giving the first branch.
+The branches agree at $k-1$ by the derivative of $C_k$.
+
+Write $w_m(\tau)=m g_m(\tau)$. For $m+r+1\le k-1$, take differences
+directly inside the first integral. The ratio on the left of (4) now equals the
+mean of $(m+r+1)s-m$ under $\nu_{m,r}$ conditioned on $s\ge z$.
+This exceeds the unconditioned mean, so (1) holds throughout the short-gap
+branch. For $m\ge k-1$, the adjacent ratio is $z(m+1)/m$. Consequently
+the smallest maximizing length is exactly
+\[
+ \boxed{\displaystyle
+ m_{\rm mode}(\tau)=\max\big\{k-1,\ \lceil 1/(e^\tau-1)\rceil\big\}.}
+\]
+There is a tie with the next length precisely when $1/(e^\tau-1)$ is an integer
+at least $k-1$. Every positive adjacent ratio decreases in time, by the conditional
+mean formula for $r=0$ and the geometric tail. Equivalently, after conditioning
+a fixed site to be vacant, the ratio of its later gap-length probabilities to its
+earlier ones decreases strictly in length.
+
+\subh{Continuous line.}
+The time-dependent density \cite{CFJ} is $2\int_0^\tau t e^{-xt}\beta(t)\dd t$
+for $0<x\le1$ and $\tau^2\beta(\tau)e^{-\tau(x-1)}$ for $x\ge1$.
+The branches agree by differentiating $t^2\beta(t)$.
+On the first branch the derivative ratio in Section 5 is now the mean of
+$r+1-xt$ with weight $t^{r+1}e^{-xt}\beta(t)$ restricted to $t\le\tau$.
+Truncation increases this mean. On the second branch the sign of the
+length-weighted slope is the sign of $1-\tau x$. The unique mode of the
+continuous length-weighted density is therefore $\max\{1,1/\tau\}$.
+
+\newpage
+\linespread{1.02}\selectfont
+\setlength{\parskip}{4pt}
+\sect{7\quad Reproducibility and scope}
+\subh{Finite rows.}
+The program \texttt{check\_parking.py} uses rational arithmetic to evolve
+the full expected gap histogram by conditioning on the first rod. At each $n$ it
+checks the conservation law $k(\sum_m G_m(n)-1)+\sum_m mG_m(n)=n$.
+For $2\le k\le6$ and $0\le n\le\min(20,5k)$ it also enumerates the admissible
+placements using occupied-site masks, without splitting the row. All 90 comparisons
+agree. Testing $2\le k\le80$ and $0\le n\le5k$ reproduces (2). The script
+also checks the polynomial identity in Section 2 coefficient by coefficient.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Rod length $k$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 20\\
+First permanent length $N(k)$ & 3 & 8 & 11 & 15 & 18 & 22 & 26 & 29 & 33 & 70\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Constants.}
+The script \texttt{bound\_constants.py} uses integer interval arithmetic.
+Since $t^2\beta(t)=J S(e^{-t})$, differentiation and integration imply
+\[
+ J=2\int_0^\infty t e^{-t}\beta(t)\dd t,\qquad
+ \E Y^j=\frac jJ\int_0^\infty t^2 e^{-jt}\beta(t)\dd t\quad(j=1,2).
+\]
+It encloses the three integrals by degree-104 Taylor expansions on unit intervals
+through $t=48$, using Cauchy's estimate on disks of radius one for the remainders.
+The tail of each integral including its prefactor is at most $2e^{-48}$ since
+$t^2\beta(t)\le1$ for $t\ge1$. The resulting intervals are
+\[
+ \begin{aligned}
+ 0.048721206669499986&<\cstar<0.048721206669499987,\\
+ 0.620556134957738132&<4A^2-B<0.620556134957738133 .
+ \end{aligned}
+\]
+Both scripts use Python 3.10 or later. Run \texttt{python check\_parking.py --max-k 80}
+and \texttt{python bound\_constants.py}. An optional \texttt{--numeric} flag on the
+first script adds floating-point cross-checks with SciPy.
+
+\subh{Scope.}
+The results concern ensemble averages for equal rods, initially empty open rows
+and their infinite-volume limits. Choosing a uniform vacant site separately in each
+realization changes the weighting. The proofs do not cover that sampling law.
+This draft has not been peer reviewed. The literature search does not establish priority.
+
+{\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{P} R.~G. Pinsky, \href{https://arxiv.org/abs/2608.04730}{A new look at some aspects of one-dimensional random sequential adsorption and its continuum limit}, arXiv:2608.04730v1 (2026), pp.~4--6.
+\bibitem{MM} Machina Mathematica, Korea Superintelligence Labs,
+\href{https://ideosphere.ai/papers/pinsky-monotone}{The bonded-molecule density of one-dimensional random sequential adsorption is decreasing in $k$, and an exact reduction for the gap densities}, Ideosphere, version 2 (2026). Abstract and public results ledger, snapshot of 7 September.
+\bibitem{KR} C.~A.~J. Klaassen and J.~T. Runnenburg,
+\href{https://doi.org/10.1111/1467-9574.00240}{Discrete spacings},
+Statistica Neerlandica \textbf{57}, 470--483 (2003).
+\bibitem{DC} M.~R. D'Orsogna and T. Chou,
+\href{https://doi.org/10.1088/0305-4470/38/3/001}{Interparticle gap distributions on one-dimensional lattices},
+J. Phys. A \textbf{38}, 531--542 (2005). Figure 1 includes the vacancy contribution for $k=30$.
+\bibitem{CFJ} E.~G. Coffman, Jr., L. Flatto and P. Jelenkovi\'c,
+\href{https://doi.org/10.1214/aoap/1019737671}{Interval packing: the vacant interval distribution},
+Ann. Appl. Probab. \textbf{10} (2000).
+\end{thebibliography}}
+\end{document}
